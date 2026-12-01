@@ -10,24 +10,24 @@ export default function ResumeModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="relative w-full max-w-4xl bg-base-100 border border-neutral shadow-2xl max-h-[90vh] flex flex-col print:bg-white print:text-black">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 lg:p-10">
+      <div className="relative w-full max-w-4xl bg-base-100 border border-neutral shadow-2xl max-h-[92vh] sm:max-h-[90vh] flex flex-col print:bg-white print:text-black">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral bg-base-200 flex-shrink-0 print:hidden">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-secondary" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-base-content">
-              Curriculum Vitae // {personalInfo.fullName}
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 sm:py-4 border-b border-neutral bg-base-200 flex-shrink-0 print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-secondary flex-shrink-0" />
+            <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-base-content truncate">
+              CV // {personalInfo.fullName}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-secondary-content text-xs font-mono uppercase tracking-wider hover:bg-primary hover:text-primary-content transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-secondary text-secondary-content text-[11px] sm:text-xs font-mono uppercase tracking-wider hover:bg-primary hover:text-primary-content transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span>Print<span className="hidden sm:inline"> / Save PDF</span></span>
             </button>
             <button
               onClick={onClose}
@@ -43,7 +43,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         <div
           id="printable-resume"
           data-lenis-prevent
-          className="p-8 sm:p-12 overflow-y-auto space-y-8 text-base-content font-sans print:bg-white print:text-black"
+          className="p-5 sm:p-12 overflow-y-auto space-y-6 sm:space-y-8 text-base-content font-sans print:bg-white print:text-black"
         >
           {/* Header */}
           <div className="border-b border-neutral pb-6 space-y-2">
@@ -101,9 +101,9 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="space-y-4">
               {experienceData.map((exp, idx) => (
                 <div key={idx} className="space-y-1.5">
-                  <div className="flex justify-between items-baseline text-xs sm:text-sm">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 text-xs sm:text-sm">
                     <span className="font-bold text-base-content">{exp.role}, {exp.company}</span>
-                    <span className="font-mono text-xs text-base-content/60">{exp.period} | {exp.location}</span>
+                    <span className="font-mono text-[11px] sm:text-xs text-base-content/60">{exp.period} | {exp.location}</span>
                   </div>
                   <ul className="space-y-1 text-xs text-base-content/80">
                     {exp.points.map((pt, pIdx) => (
@@ -126,7 +126,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="space-y-3">
               {projectsData.filter((proj) => !proj.placeholder).map((proj) => (
                 <div key={proj.id} className="space-y-1 text-xs">
-                  <div className="flex justify-between items-baseline gap-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-2">
                     <span className="font-bold text-base-content">{proj.title} — {proj.subtitle}</span>
                     <div className="flex items-center gap-3 font-mono text-info flex-shrink-0">
                       {proj.liveUrl && (

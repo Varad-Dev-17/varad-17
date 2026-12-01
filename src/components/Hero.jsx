@@ -19,34 +19,34 @@ export default function Hero({ onOpenResume }) {
   const nextProject = projectsData[(currentSlide + 1) % projectsData.length];
 
   return (
-    <section id="hero" className="relative pt-32 sm:pt-40 pb-20 w-full overflow-hidden hero-glow">
-      <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 text-center">
+    <section id="hero" className="relative pt-24 sm:pt-36 lg:pt-40 pb-14 sm:pb-20 w-full overflow-hidden hero-glow">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 text-center">
         
         {/* Top Centered Greeting */}
-        <p className="text-lg sm:text-xl md:text-2xl font-mono tracking-wide text-secondary mb-3">
+        <p className="text-base sm:text-xl md:text-2xl font-mono tracking-wide text-secondary mb-2 sm:mb-3">
           Hey there, I&apos;m
         </p>
 
         {/* Massive Centered Headline */}
-        <h1 className="w-full mx-auto mb-6">
-          <span className="block text-[11vw] sm:text-[11.5vw] lg:text-[11vw] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase">
+        <h1 className="w-full mx-auto mb-5 sm:mb-6">
+          <span className="block text-[11.2vw] sm:text-[11.5vw] lg:text-[11vw] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase">
             VARAD MULE
           </span>
-          <span className="block mt-2 text-[4.4vw] sm:text-[4.6vw] lg:text-[4.3vw] font-extrabold text-secondary tracking-tighter leading-none whitespace-nowrap uppercase">
+          <span className="block mt-1.5 sm:mt-2 text-[4.5vw] sm:text-[4.6vw] lg:text-[4.3vw] font-extrabold text-secondary tracking-tighter leading-none whitespace-nowrap uppercase">
             FULL STACK DEVELOPER
           </span>
         </h1>
 
         {/* Minimal Subtitle */}
-        <p className="text-base sm:text-lg text-base-content/75 max-w-4xl mx-auto leading-relaxed mb-8">
+        <p className="text-sm sm:text-lg text-base-content/75 max-w-4xl mx-auto leading-relaxed mb-6 sm:mb-8">
           Specializing in Java, Spring Boot, React, and MERN ecosystems. Bridging complex enterprise logic with responsive modern interfaces.
         </p>
 
         {/* Centered CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-12">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-all shadow-md hover:shadow-lg"
+            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-all shadow-md hover:shadow-lg"
           >
             <span>Explore Projects</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -55,7 +55,7 @@ export default function Hero({ onOpenResume }) {
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral bg-base-200 text-base-content text-xs font-semibold tracking-wide hover:border-secondary hover:bg-neutral transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-neutral bg-base-200 text-base-content text-xs font-semibold tracking-wide hover:border-secondary hover:bg-neutral transition-all shadow-sm"
           >
             <FileText className="w-3.5 h-3.5 text-secondary" />
             <span>View Resume (PDF)</span>
@@ -63,7 +63,7 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         {/* Minimal Tech Stack Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-base-content/60 uppercase tracking-wider mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-xs font-mono text-base-content/60 uppercase tracking-wider mb-8 sm:mb-10">
           <span>React.js</span>
           <span>•</span>
           <span>Spring Boot</span>
@@ -80,7 +80,7 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         {/* 3D Laptop Showcase Mockup Carousel (Exact match to reference UI) */}
-        <div className="relative w-full max-w-[1220px] mx-auto px-4 sm:px-8">
+        <div className="relative w-full max-w-[1220px] mx-auto px-0 sm:px-8">
           <div className="relative flex items-center justify-center">
             
             {/* Peeking Left Card (Rotated slightly) */}
@@ -109,10 +109,10 @@ export default function Hero({ onOpenResume }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-warning/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-success/80" />
                   </div>
-                  <span className="text-base-content/80 text-[11px] sm:text-xs text-center px-2">
+                  <span className="text-base-content/80 text-[10px] sm:text-xs text-center px-2 truncate max-w-[190px] sm:max-w-none">
                     {activeProject.title} — {activeProject.subtitle}
                   </span>
-                  <div className="w-2 h-2 rounded-full bg-neutral" />
+                  <div className="w-2 h-2 rounded-full bg-neutral flex-shrink-0" />
                 </div>
 
                 {/* Display Screen */}
@@ -135,7 +135,7 @@ export default function Hero({ onOpenResume }) {
                     href={activeProject.liveUrl || activeProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-content text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-lg"
+                    className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-secondary text-secondary-content text-[11px] sm:text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-lg"
                   >
                     <span>{activeProject.liveUrl ? 'Live Demo' : 'GitHub'}</span>
                     <ExternalLink className="w-3 h-3" />

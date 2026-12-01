@@ -39,10 +39,10 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
-        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12">
+      <header className="fixed top-0 left-0 right-0 z-50 py-3 sm:py-4 transition-all duration-300">
+        <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-8 lg:px-12">
           <div
-            className={`flex items-center justify-between px-5 py-2.5 rounded-full border transition-all duration-300 ${
+            className={`flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border transition-all duration-300 ${
               scrolled
                 ? 'bg-base-200/85 backdrop-blur-md border-neutral shadow-[0_4px_20px_rgba(0,0,0,0.35)]'
                 : 'bg-base-200/65 backdrop-blur-sm border-neutral/70'
@@ -77,13 +77,13 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
             </nav>
 
             {/* Right: Action Pills */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
                 title={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-all"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-all flex-shrink-0"
               >
                 {theme === 'dracula' ? (
                   <Sunset className="w-4 h-4 text-primary" />
@@ -104,7 +104,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               <a
                 href="#contact"
                 onClick={(e) => handleLinkClick(e, '#contact')}
-                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-secondary text-secondary-content text-xs font-medium hover:bg-primary hover:text-primary-content transition-colors shadow-sm"
+                className="inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 rounded-full bg-secondary text-secondary-content text-[11px] sm:text-xs font-medium hover:bg-primary hover:text-primary-content transition-colors shadow-sm whitespace-nowrap"
               >
                 <span>Get in touch</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -114,7 +114,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle Menu"
-                className="p-1.5 text-base-content md:hidden ml-1"
+                className="p-1.5 text-base-content md:hidden ml-0.5"
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
@@ -130,7 +130,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-x-4 top-20 z-40 bg-base-200/95 backdrop-blur-md rounded-2xl border border-neutral p-5 shadow-xl md:hidden"
+            className="fixed inset-x-3 top-[68px] z-40 bg-base-200/95 backdrop-blur-md rounded-2xl border border-neutral p-5 shadow-xl md:hidden"
           >
             <div className="flex flex-col space-y-3">
               {navLinks.map((link) => (
@@ -143,17 +143,18 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
                   {link.name}
                 </a>
               ))}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex items-center justify-between gap-2">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="text-xs font-medium text-base-content underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary underline"
                 >
-                  View Resume (PDF)
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>View Resume (PDF)</span>
                 </button>
-                <span className="text-xs font-mono text-success">● Available for Hire</span>
+                <span className="text-xs font-mono text-base-content/60">{personalInfo.location}</span>
               </div>
             </div>
           </motion.div>

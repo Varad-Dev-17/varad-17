@@ -1,35 +1,74 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, FileText, Send, Check, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, FileText, Send, Check, ArrowUpRight, AlertCircle } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Contact({ onOpenResume }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    if (!name || !email || !message) return;
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.social.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: `Portfolio Contact from ${name}`,
+          _template: 'table',
+          message,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-    }, 800);
+    } catch (err) {
+      setErrorMsg(
+        err?.message || 'Could not deliver automatically. You can send directly via your email app below.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const mailtoFallback = `mailto:${personalInfo.social.email}?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${formData.name || 'Visitor'}`
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+  )}`;
 
   return (
     <section
       id="contact"
       className="relative py-16 sm:py-24 w-full overflow-hidden cloud-glow bg-base-200 border-b border-neutral/50 transition-colors duration-300"
     >
-      <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20 relative z-10">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 relative z-10">
         {/* Bold Uppercase Section Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-neutral/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-5 mb-6 sm:mb-8 border-b border-neutral/60">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white">
             CONTACT
           </h2>
-          <span className="px-3.5 py-1 rounded-full bg-base-100 border border-neutral text-xs font-mono text-secondary">
+          <span className="px-3 sm:px-3.5 py-1 rounded-full bg-base-100 border border-neutral text-[11px] sm:text-xs font-mono text-secondary">
             {personalInfo.location}
           </span>
         </div>
@@ -128,9 +167,9 @@ export default function Contact({ onOpenResume }) {
           </div>
 
           {/* Right Column: Message Form */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-neutral/60 bg-base-100/85 backdrop-blur-md shadow-lg">
+          <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl border border-neutral/60 bg-base-100/85 backdrop-blur-md shadow-lg">
             {submitted ? (
-              <div className="py-12 text-center space-y-3">
+              <div className="py-10 sm:py-12 text-center space-y-3">
                 <div className="w-11 h-11 mx-auto rounded-full bg-success/20 text-success flex items-center justify-center">
                   <Check className="w-5 h-5" />
                 </div>
@@ -148,11 +187,11 @@ export default function Contact({ onOpenResume }) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="border-b border-neutral/60 pb-3 flex items-center justify-between">
+                <div className="border-b border-neutral/60 pb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-mono font-semibold text-white uppercase tracking-wider">
                     Send a Message
                   </span>
-                  <span className="text-xs font-mono text-secondary">
+                  <span className="text-xs font-mono text-secondary break-all">
                     {personalInfo.social.email}
                   </span>
                 </div>
@@ -164,6 +203,7 @@ export default function Contact({ onOpenResume }) {
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -178,6 +218,7 @@ export default function Contact({ onOpenResume }) {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -192,6 +233,7 @@ export default function Contact({ onOpenResume }) {
                     Message
                   </label>
                   <textarea
+                    name="message"
                     required
                     rows={5}
                     value={formData.message}
@@ -201,11 +243,26 @@ export default function Contact({ onOpenResume }) {
                   />
                 </div>
 
+                {errorMsg && (
+                  <div className="p-3 rounded-xl border border-error/40 bg-error/10 text-xs text-error flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      <span>{errorMsg}</span>
+                    </div>
+                    <a
+                      href={mailtoFallback}
+                      className="underline font-semibold whitespace-nowrap hover:text-white"
+                    >
+                      Open Email App
+                    </a>
+                  </div>
+                )}
+
                 <div className="pt-2 flex justify-end">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-secondary text-secondary-content text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-sm disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-secondary text-secondary-content text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-sm disabled:opacity-50"
                   >
                     <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                     <Send className="w-3.5 h-3.5" />

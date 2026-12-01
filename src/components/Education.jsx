@@ -10,20 +10,20 @@ export default function Education() {
       id="education"
       className="py-16 sm:py-24 w-full bg-base-100 border-b border-neutral/50 transition-colors duration-300"
     >
-      <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-12 lg:px-16 xl:px-20">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20">
         {/* Bold Uppercase Section Title */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-neutral/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-5 mb-6 border-b border-neutral/60">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white">
             EDUCATION
           </h2>
-          <span className="px-3.5 py-1 rounded-full bg-base-200 border border-neutral text-xs font-mono text-secondary">
+          <span className="px-3 sm:px-3.5 py-1 rounded-full bg-base-200 border border-neutral text-[11px] sm:text-xs font-mono text-secondary">
             {educationData.period}
           </span>
         </div>
 
         {/* 3-Column Degree Card (Matches Experience Layout) */}
-        <div className="p-5 sm:p-7 rounded-2xl border border-neutral/60 bg-base-200/50 hover:border-secondary/50 transition-colors mb-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="p-4 sm:p-7 rounded-2xl border border-neutral/60 bg-base-200/50 hover:border-secondary/50 transition-colors mb-8 sm:mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
             {/* Left Column: Institution, Location, Period */}
             <div className="lg:col-span-4 space-y-1.5">
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
