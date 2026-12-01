@@ -120,7 +120,7 @@ export default function App() {
 
       <main>
         {/* SECTION 02 — HERO SECTION (Recruiter & 100vh Optimized) */}
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <Hero onOpenResume={() => setIsResumeOpen(true)} onScrollTo={scrollToTarget} />
 
         {/* SECTION 03 — ABOUT ME */}
         <About />

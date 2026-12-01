@@ -1,9 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, FileText, Github, Linkedin, ExternalLink, Sparkles } from 'lucide-react';
-import { personalInfo, projectsData } from '../data/portfolioData';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+} from 'lucide-react';
+import { projectsData } from '../data/portfolioData';
 
-export default function Hero({ onOpenResume }) {
+export default function Hero({ onOpenResume, onScrollTo }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const nextSlide = () => {
@@ -14,39 +20,82 @@ export default function Hero({ onOpenResume }) {
     setCurrentSlide((prev) => (prev - 1 + projectsData.length) % projectsData.length);
   };
 
+  const handleAnchorClick = (e, href) => {
+    if (!onScrollTo) return;
+    e.preventDefault();
+    onScrollTo(href);
+  };
+
   const activeProject = projectsData[currentSlide];
   const prevProject = projectsData[(currentSlide - 1 + projectsData.length) % projectsData.length];
   const nextProject = projectsData[(currentSlide + 1) % projectsData.length];
 
   return (
-    <section id="hero" className="relative pt-24 sm:pt-36 lg:pt-40 pb-14 sm:pb-20 w-full overflow-hidden hero-glow">
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 text-center">
-        
-        {/* Top Centered Greeting */}
-        <p className="text-base sm:text-xl md:text-2xl font-mono tracking-wide text-secondary mb-2 sm:mb-3">
-          Hey there, I&apos;m
-        </p>
+    <section
+      id="hero"
+      className="relative pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 w-full overflow-hidden hero-glow"
+    >
+      {/* Atmospheric Curved Glowing Orbs & Arcs */}
+      <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {/* Left Glowing Sphere & Outer Ring */}
+        <div className="absolute top-[280px] -left-24 sm:top-[300px] sm:-left-28 w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full bg-secondary/10 blur-[90px]" />
+        <div className="hidden sm:block absolute top-[270px] -left-[110px] w-[400px] h-[400px] rounded-full border border-secondary/10" />
+        <div
+          className="absolute top-[285px] -left-[65px] sm:top-[310px] sm:-left-[85px] w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] rounded-full border border-secondary/25 shadow-[0_-6px_28px_oklch(var(--s)/0.14)]"
+          style={{
+            background:
+              'radial-gradient(circle at 65% 12%, oklch(var(--s) / 0.2) 0%, oklch(var(--p) / 0.08) 32%, oklch(var(--b1) / 0.98) 68%)',
+          }}
+        />
+
+        {/* Top-Right Ambient Bloom & Sweeping Arcs */}
+        <div className="absolute -top-16 -right-16 sm:-top-20 sm:-right-20 w-[200px] h-[200px] sm:w-[340px] sm:h-[340px] rounded-full bg-secondary/[0.08] blur-[95px]" />
+        <div
+          className="absolute -top-[120px] -right-[100px] sm:-top-[190px] sm:-right-[140px] w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full border border-secondary/20"
+          style={{
+            boxShadow: 'inset 0 0 50px oklch(var(--s) / 0.07), 0 0 28px oklch(var(--s) / 0.05)',
+          }}
+        />
+        <div className="hidden sm:block absolute -top-[230px] -right-[180px] w-[560px] h-[560px] rounded-full border border-secondary/[0.06]" />
+
+        {/* Smooth Bottom Fade so background orbs never end in a hard horizontal cut */}
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-base-100 via-base-100/70 to-transparent" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 text-center">
+        {/* Greeting with Fading Hairlines */}
+        <div className="flex items-center justify-center gap-3 sm:gap-5 mb-3 sm:mb-4">
+          <span className="h-px w-8 sm:w-20 bg-gradient-to-r from-transparent to-secondary/50" />
+          <p className="text-base sm:text-xl md:text-2xl font-mono tracking-wide text-base-content/90">
+            Hey there, I&apos;m
+          </p>
+          <span className="h-px w-8 sm:w-20 bg-gradient-to-l from-transparent to-secondary/50" />
+        </div>
 
         {/* Massive Centered Headline */}
         <h1 className="w-full mx-auto mb-5 sm:mb-6">
-          <span className="block text-[11.2vw] sm:text-[11.5vw] lg:text-[11vw] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase">
+          <span className="block text-[11.2vw] sm:text-[10.5vw] lg:text-[9.5vw] xl:text-[9rem] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase drop-shadow-[0_4px_24px_rgba(255,255,255,0.08)]">
             VARAD MULE
           </span>
-          <span className="block mt-1.5 sm:mt-2 text-[4.5vw] sm:text-[4.6vw] lg:text-[4.3vw] font-extrabold text-secondary tracking-tighter leading-none whitespace-nowrap uppercase">
+          <span
+            className="block mt-2 sm:mt-3 text-[4.5vw] sm:text-[4.2vw] lg:text-[3.9vw] xl:text-[3.75rem] font-extrabold text-secondary tracking-tight leading-none whitespace-nowrap uppercase"
+            style={{ textShadow: '0 0 22px oklch(var(--s) / 0.25)' }}
+          >
             FULL STACK DEVELOPER
           </span>
         </h1>
 
         {/* Minimal Subtitle */}
-        <p className="text-sm sm:text-lg text-base-content/75 max-w-4xl mx-auto leading-relaxed mb-6 sm:mb-8">
+        <p className="text-sm sm:text-lg text-base-content/75 max-w-3xl mx-auto leading-relaxed mb-7 sm:mb-9">
           Specializing in Java, Spring Boot, React, and MERN ecosystems. Bridging complex enterprise logic with responsive modern interfaces.
         </p>
 
         {/* Centered CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-8 sm:mb-10">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-all shadow-md hover:shadow-lg"
+            onClick={(e) => handleAnchorClick(e, '#projects')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-all shadow-[0_0_18px_oklch(var(--s)/0.25)] hover:shadow-[0_0_24px_oklch(var(--p)/0.35)]"
           >
             <span>Explore Projects</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -55,7 +104,7 @@ export default function Hero({ onOpenResume }) {
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-neutral bg-base-200 text-base-content text-xs font-semibold tracking-wide hover:border-secondary hover:bg-neutral transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-base-100/40 backdrop-blur-md text-white text-xs font-semibold tracking-wide hover:border-secondary hover:bg-base-200/70 transition-all shadow-sm"
           >
             <FileText className="w-3.5 h-3.5 text-secondary" />
             <span>View Resume (PDF)</span>
@@ -63,7 +112,7 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         {/* Minimal Tech Stack Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-xs font-mono text-base-content/60 uppercase tracking-wider mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-xs font-mono text-base-content/55 uppercase tracking-wider mb-10 sm:mb-12">
           <span>React.js</span>
           <span>•</span>
           <span>Spring Boot</span>
@@ -79,10 +128,9 @@ export default function Hero({ onOpenResume }) {
           <span>MongoDB</span>
         </div>
 
-        {/* 3D Laptop Showcase Mockup Carousel (Exact match to reference UI) */}
+        {/* 3D Laptop Showcase Mockup Carousel */}
         <div className="relative w-full max-w-[1220px] mx-auto px-0 sm:px-8">
           <div className="relative flex items-center justify-center">
-            
             {/* Peeking Left Card (Rotated slightly) */}
             <div
               onClick={prevSlide}
@@ -164,7 +212,6 @@ export default function Hero({ onOpenResume }) {
                 {nextProject.title}
               </div>
             </div>
-
           </div>
 
           {/* Carousel Controls & Pagination Dots */}
@@ -199,7 +246,6 @@ export default function Hero({ onOpenResume }) {
             </button>
           </div>
         </div>
-
       </div>
     </section>
   );
