@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -11,6 +11,18 @@ import { projectsData } from '../data/portfolioData';
 
 export default function Hero({ onOpenResume, onScrollTo }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || isPaused) return;
+
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % projectsData.length);
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, currentSlide]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % projectsData.length);
@@ -91,24 +103,28 @@ export default function Hero({ onOpenResume, onScrollTo }) {
         </p>
 
         {/* Centered CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-8 sm:mb-10">
-          <a
-            href="#projects"
-            onClick={(e) => handleAnchorClick(e, '#projects')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-all shadow-[0_0_18px_oklch(var(--s)/0.25)] hover:shadow-[0_0_24px_oklch(var(--p)/0.35)]"
-          >
-            <span>Explore Projects</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-8 sm:mb-10">
+          <div className="aura-btn text-white group">
+            <a
+              href="#projects"
+              onClick={(e) => handleAnchorClick(e, '#projects')}
+              className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-content text-xs font-semibold tracking-wide hover:bg-primary hover:text-primary-content transition-colors"
+            >
+              <span>Explore Projects</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+          </div>
 
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-base-100/40 backdrop-blur-md text-white text-xs font-semibold tracking-wide hover:border-secondary hover:bg-base-200/70 transition-all shadow-sm"
-          >
-            <FileText className="w-3.5 h-3.5 text-secondary" />
-            <span>View Resume (PDF)</span>
-          </button>
+          <div className="aura-btn-dual text-secondary group">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-base-100 text-white text-xs font-semibold tracking-wide group-hover:bg-base-200 transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-secondary" />
+              <span>View Resume (PDF)</span>
+            </button>
+          </div>
         </div>
 
         {/* Minimal Tech Stack Strip */}
@@ -129,7 +145,11 @@ export default function Hero({ onOpenResume, onScrollTo }) {
         </div>
 
         {/* 3D Laptop Showcase Mockup Carousel */}
-        <div className="relative w-full max-w-[1220px] mx-auto px-0 sm:px-8">
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="relative w-full max-w-[1220px] mx-auto px-0 sm:px-8"
+        >
           <div className="relative flex items-center justify-center">
             {/* Peeking Left Card (Rotated slightly) */}
             <div

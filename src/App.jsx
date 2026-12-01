@@ -34,7 +34,9 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.6,
+      wheelMultiplier: 0.8,
+      touchMultiplier: 0.9,
       smoothWheel: true,
       anchors: true,
     });

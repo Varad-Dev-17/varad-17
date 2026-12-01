@@ -88,8 +88,84 @@
   animation: heartbeat 1.8s ease-in-out infinite;
 }
 
+@property --aura-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes aura-spin {
+  to {
+    --aura-angle: 360deg;
+  }
+}
+
+.aura-btn,
+.aura-btn-dual {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  isolation: isolate;
+}
+
+.aura-btn::before,
+.aura-btn::after,
+.aura-btn-dual::before,
+.aura-btn-dual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: aura-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.aura-btn::before,
+.aura-btn::after {
+  background: conic-gradient(
+    from var(--aura-angle),
+    transparent 0deg 255deg,
+    currentColor 325deg,
+    transparent 360deg
+  );
+}
+
+.aura-btn-dual::before,
+.aura-btn-dual::after {
+  background: conic-gradient(
+    from var(--aura-angle),
+    transparent 0deg 105deg,
+    currentColor 155deg,
+    transparent 180deg 285deg,
+    currentColor 335deg,
+    transparent 360deg
+  );
+}
+
+.aura-btn::before,
+.aura-btn-dual::before {
+  z-index: 1;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.aura-btn::after,
+.aura-btn-dual::after {
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-heartbeat {
+  .animate-heartbeat,
+  .aura-btn::before,
+  .aura-btn::after,
+  .aura-btn-dual::before,
+  .aura-btn-dual::after {
     animation: none;
   }
 }

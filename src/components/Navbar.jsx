@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, FileText, Sunset, Moon } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileText, Sun, Moon } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const navLinks = [
@@ -80,20 +80,6 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
             <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
-                onClick={onToggleTheme}
-                aria-label={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
-                title={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-all flex-shrink-0"
-              >
-                {theme === 'dracula' ? (
-                  <Sunset className="w-4 h-4 text-primary" />
-                ) : (
-                  <Moon className="w-4 h-4 text-accent" />
-                )}
-              </button>
-
-              <button
-                type="button"
                 onClick={onOpenResume}
                 className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral text-xs font-medium text-base-content hover:border-secondary hover:bg-base-300 transition-all"
               >
@@ -114,9 +100,23 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle Menu"
-                className="p-1.5 text-base-content md:hidden ml-0.5"
+                className="p-1.5 text-base-content md:hidden"
               >
                 {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
+                title={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-all flex-shrink-0"
+              >
+                {theme === 'dracula' ? (
+                  <Sun className="w-4 h-4 text-warning" />
+                ) : (
+                  <Moon className="w-4 h-4 text-accent" />
+                )}
               </button>
             </div>
           </div>
