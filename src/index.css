@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-base-100 text-base-content;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: oklch(var(--s));
+    color: oklch(var(--sc));
+  }
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(var(--b1));
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--n));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--s));
+}
+
+/* Atmospheric Glow Utilities for Dracula & Sunset themes */
+.hero-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(189, 147, 249, 0.18) 0%, rgba(255, 121, 198, 0.08) 45%, rgba(40, 42, 54, 0) 75%);
+}
+
+[data-theme="sunset"] .hero-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 134, 91, 0.18) 0%, rgba(253, 111, 156, 0.08) 45%, rgba(18, 28, 34, 0) 75%);
+}
+
+.bento-glow {
+  background: radial-gradient(ellipse at 50% 100%, rgba(189, 147, 249, 0.14) 0%, rgba(139, 233, 253, 0.06) 45%, rgba(40, 42, 54, 0) 75%);
+}
+
+[data-theme="sunset"] .bento-glow {
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 134, 91, 0.14) 0%, rgba(179, 135, 250, 0.06) 45%, rgba(18, 28, 34, 0) 75%);
+}
+
+.cloud-glow {
+  background: radial-gradient(ellipse at 50% 60%, rgba(189, 147, 249, 0.16) 0%, rgba(255, 121, 198, 0.08) 50%, rgba(40, 42, 54, 0) 80%);
+}
+
+[data-theme="sunset"] .cloud-glow {
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 134, 91, 0.16) 0%, rgba(253, 111, 156, 0.08) 50%, rgba(18, 28, 34, 0) 80%);
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 oklch(var(--s) / 0);
+  }
+  14% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px oklch(var(--s) / 0.3);
+  }
+  28% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px oklch(var(--s) / 0);
+  }
+  42% {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 4px oklch(var(--s) / 0.22);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px oklch(var(--s) / 0);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat {
+    animation: none;
+  }
+}

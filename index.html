@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varad — Full Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Varad, Full Stack Developer specializing in React, Node.js, Spring Boot, and modern web architectures." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved === 'sunset' || saved === 'dracula' ? saved : 'dracula';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="bg-base-100 text-base-content font-sans antialiased selection:bg-secondary selection:text-secondary-content transition-colors duration-300">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
