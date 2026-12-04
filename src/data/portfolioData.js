@@ -60,33 +60,36 @@ export const skillsData = [
 
 export const experienceData = [
   {
-    period: "05/2026 – Present",
-    role: "Full Stack Developer Intern",
+    period: "05/2026 to Present",
+    role: "Full Stack Developer",
     company: "Cybaem Tech Pvt Ltd",
-    tagline: "Web & enterprise software engineering",
-    industry: "Software & E-Commerce",
+    industry: "Software & Web Engineering",
     location: "Pune, India",
     summary: [
-      "Building full-stack web applications using Java Full Stack and MERN Stack technologies, contributing directly to e-commerce platforms across product catalogs, authentication, and user management.",
-      "Implementing role-based access control (RBAC), RESTful APIs with pagination, structured exception handling, and relational MySQL integration across core modules."
+      "Developing production web applications across Java Full Stack and MERN Stack architectures, handling frontend interfaces, RESTful APIs, role-based access control (RBAC), and MySQL / MongoDB persistence."
+    ],
+    domains: [
+      "E-commerce Platforms",
+      "B2B Pharmaceutical Applications",
+      "Real Estate Websites",
+      "Manufacturing Company Websites",
+      "Studio and Business Websites"
     ],
     points: [
-      "Building full-stack web applications using Java Full Stack and MERN Stack technologies.",
-      "Contributing to e-commerce platforms with product catalog, authentication, and user management features.",
-      "Implementing role-based access control (RBAC), REST APIs, pagination, and exception handling across modules."
+      "Developing full-stack web applications using Java Full Stack (Spring Boot, MySQL) and MERN Stack (MongoDB, Express.js, React.js, Node.js).",
+      "Worked on real-world projects across E-commerce Platforms, B2B Pharmaceutical Applications, Real Estate Websites, Manufacturing Company Websites, and Studio and Business Websites.",
+      "Implementing role-based access control (RBAC), REST APIs, pagination, and structured exception handling across modules."
     ],
-    technologies: ["Java", "Spring Boot", "React.js", "Node.js", "Express.js", "MySQL", "REST APIs"]
+    technologies: ["Java", "Spring Boot", "React.js", "Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs"]
   },
   {
-    period: "01/2024 – 04/2024",
+    period: "01/2024 to 04/2024",
     role: "Full Stack Java Developer Intern",
     company: "MRND LAB PVT. LTD.",
-    tagline: "Desktop & database application engineering",
     industry: "Software Engineering",
     location: "Pune, India",
     summary: [
-      "Collaborated within a 4-member engineering team to build a desktop application powered by Java Swing and JDBC, delivering structured employee management workflows.",
-      "Implemented update, delete, and view operations connected to MySQL, ensuring reliable database-driven retrieval and responsive form-based user interfaces."
+      "Collaborated within a 4-member engineering team to build a desktop application powered by Java Swing and JDBC, delivering structured employee management workflows backed by MySQL."
     ],
     points: [
       "Collaborated within a 4-member team to build a Java Swing and JDBC-based desktop application.",
@@ -170,11 +173,11 @@ export const projectsData = [
 ];
 
 export const educationData = {
-  degree: "Bachelor of Engineering — Computer Engineering",
+  degree: "Bachelor of Engineering in Computer Engineering",
   institution: "SRTTC Faculty of Engineering",
   location: "Pune, India",
-  period: "2021 – 2025",
-  metrics: "CGPA: 7.14 | 63.90%",
+  period: "2021 to 2025",
+  metrics: "7.14 CGPA (63.90%)",
   coursework: ["Data Structures & Algorithms", "OOP (Java/C++)", "DBMS (MySQL)", "Operating Systems", "Computer Networks", "Software Engineering"]
 };
 

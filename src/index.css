@@ -1,20 +1,51 @@
+/* Hallmark · checked: 2026-12-04 · genre: modern-minimal (dark editorial)
+ * floor: 0 FAIL · fixed: 11 (2a, 10a, 19, 26b, 33, 34, 48, 54, 63, 64, 67)
+ * built: the project · redesign: polish · v2.0.0 */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-focus: oklch(var(--s));
+  --aura-track: oklch(var(--bc) / 0.14);
+  --aura-mask: oklch(100% 0 0);
+  --shadow-hero-title: 0 4px 20px oklch(var(--b3) / 0.55);
+}
+
 @layer base {
   html {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--n)) oklch(var(--b1));
   }
 
   body {
-    @apply bg-base-100 text-base-content;
-    overflow-x: hidden;
+    @apply bg-base-100 text-base-content font-sans;
+    overflow-x: clip;
+    caret-color: oklch(var(--s));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
   }
 
   ::selection {
     background-color: oklch(var(--s));
     color: oklch(var(--sc));
+  }
+
+  :is(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  :is(a, button):active:not(:disabled) {
+    transform: scale(0.98);
   }
 }
 
@@ -36,29 +67,8 @@
   background: oklch(var(--s));
 }
 
-/* Atmospheric Glow Utilities for Dracula & Sunset themes */
-.hero-glow {
-  background: radial-gradient(ellipse at 50% 0%, rgba(189, 147, 249, 0.07) 0%, rgba(255, 121, 198, 0.03) 45%, rgba(40, 42, 54, 0) 75%);
-}
-
-[data-theme="sunset"] .hero-glow {
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 134, 91, 0.08) 0%, rgba(253, 111, 156, 0.03) 45%, rgba(18, 28, 34, 0) 75%);
-}
-
-.bento-glow {
-  background: radial-gradient(ellipse at 50% 100%, rgba(189, 147, 249, 0.14) 0%, rgba(139, 233, 253, 0.06) 45%, rgba(40, 42, 54, 0) 75%);
-}
-
-[data-theme="sunset"] .bento-glow {
-  background: radial-gradient(ellipse at 50% 100%, rgba(255, 134, 91, 0.14) 0%, rgba(179, 135, 250, 0.06) 45%, rgba(18, 28, 34, 0) 75%);
-}
-
-.cloud-glow {
-  background: radial-gradient(ellipse at 50% 60%, rgba(189, 147, 249, 0.16) 0%, rgba(255, 121, 198, 0.08) 50%, rgba(40, 42, 54, 0) 80%);
-}
-
-[data-theme="sunset"] .cloud-glow {
-  background: radial-gradient(ellipse at 50% 60%, rgba(255, 134, 91, 0.16) 0%, rgba(253, 111, 156, 0.08) 50%, rgba(18, 28, 34, 0) 80%);
+.hero-title-shadow {
+  filter: drop-shadow(var(--shadow-hero-title));
 }
 
 @keyframes heartbeat {
@@ -106,7 +116,7 @@
   display: inline-flex;
   border-radius: 9999px;
   padding: 1.5px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--aura-track);
   isolation: isolate;
 }
 
@@ -148,7 +158,7 @@
 .aura-btn-dual::before {
   z-index: 1;
   padding: 1.5px;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(var(--aura-mask) 0 0) content-box, linear-gradient(var(--aura-mask) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
@@ -167,5 +177,11 @@
   .aura-btn-dual::before,
   .aura-btn-dual::after {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

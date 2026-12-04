@@ -60,7 +60,7 @@ export default function Contact({ onOpenResume }) {
   return (
     <section
       id="contact"
-      className="relative py-16 sm:py-24 w-full overflow-hidden cloud-glow bg-base-200 border-b border-neutral/50 transition-colors duration-300"
+      className="relative py-16 sm:py-24 w-full overflow-hidden bg-base-200 border-b border-neutral/50 transition-colors duration-300"
     >
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 relative z-10">
         {/* Bold Uppercase Section Title */}
@@ -68,7 +68,7 @@ export default function Contact({ onOpenResume }) {
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white">
             CONTACT
           </h2>
-          <span className="px-3 sm:px-3.5 py-1 rounded-full bg-base-100 border border-neutral text-[11px] sm:text-xs font-mono text-secondary">
+          <span className="px-3 sm:px-3.5 py-1 rounded-full bg-base-100 border border-neutral text-xs font-medium text-secondary">
             {personalInfo.location}
           </span>
         </div>
@@ -96,7 +96,7 @@ export default function Contact({ onOpenResume }) {
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[11px] font-mono uppercase text-base-content/55">Email</span>
+                  <span className="block text-xs font-medium text-base-content/60">Email</span>
                   <span className="text-sm font-medium text-white group-hover:text-secondary transition-colors truncate block">
                     {personalInfo.social.email}
                   </span>
@@ -111,7 +111,7 @@ export default function Contact({ onOpenResume }) {
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="block text-[11px] font-mono uppercase text-base-content/55">Phone</span>
+                  <span className="block text-xs font-medium text-base-content/60">Phone</span>
                   <span className="text-sm font-medium text-white group-hover:text-secondary transition-colors">
                     {personalInfo.phone}
                   </span>
@@ -123,7 +123,7 @@ export default function Contact({ onOpenResume }) {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="block text-[11px] font-mono uppercase text-base-content/55">Location</span>
+                  <span className="block text-xs font-medium text-base-content/60">Location</span>
                   <span className="text-sm font-medium text-white">
                     {personalInfo.location}
                   </span>
@@ -167,7 +167,7 @@ export default function Contact({ onOpenResume }) {
           </div>
 
           {/* Right Column: Message Form */}
-          <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl border border-neutral/60 bg-base-100/85 backdrop-blur-md shadow-lg">
+          <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl border border-neutral/60 bg-base-100/95 shadow-lg">
             {submitted ? (
               <div className="py-10 sm:py-12 text-center space-y-3">
                 <div className="w-11 h-11 mx-auto rounded-full bg-success/20 text-success flex items-center justify-center">
@@ -188,10 +188,10 @@ export default function Contact({ onOpenResume }) {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="border-b border-neutral/60 pb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                  <span className="text-sm font-semibold text-white">
                     Send a Message
                   </span>
-                  <span className="text-xs font-mono text-secondary break-all">
+                  <span className="text-xs font-medium text-secondary break-all">
                     {personalInfo.social.email}
                   </span>
                 </div>
@@ -208,7 +208,7 @@ export default function Contact({ onOpenResume }) {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Enter your name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-secondary transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 transition-colors"
                     />
                   </div>
 
@@ -223,7 +223,7 @@ export default function Contact({ onOpenResume }) {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-secondary transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 transition-colors"
                     />
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export default function Contact({ onOpenResume }) {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Write your message here..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:border-secondary transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-base-200 border border-neutral text-sm text-base-content placeholder:text-base-content/40 transition-colors resize-none"
                   />
                 </div>
 
@@ -262,7 +262,7 @@ export default function Contact({ onOpenResume }) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-secondary text-secondary-content text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-sm disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-secondary text-secondary-content text-xs font-semibold hover:bg-primary hover:text-primary-content transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                     <Send className="w-3.5 h-3.5" />

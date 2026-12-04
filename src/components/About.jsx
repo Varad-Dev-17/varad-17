@@ -56,10 +56,10 @@ export default function About() {
     <section id="about" className="py-16 sm:py-28 lg:py-36 w-full bg-base-100 border-b border-neutral/50 transition-colors duration-300">
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 text-center space-y-6 sm:space-y-10">
         
-        {/* Subtle Section Tag */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral bg-base-200 text-[11px] font-mono uppercase tracking-wider text-secondary">
-          <span>About Me</span>
-        </div>
+        {/* Section Heading */}
+        <h2 className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-neutral bg-base-200 text-xs font-medium text-secondary">
+          About Me
+        </h2>
 
         {/* Large Editorial Typographic Statement with Scroll Reading Effect */}
         <div

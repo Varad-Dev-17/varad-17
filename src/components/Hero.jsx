@@ -6,6 +6,8 @@ import {
   ChevronRight,
   ExternalLink,
   FileText,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 
@@ -45,61 +47,40 @@ export default function Hero({ onOpenResume, onScrollTo }) {
   return (
     <section
       id="hero"
-      className="relative pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 w-full overflow-hidden hero-glow"
+      className="relative pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 w-full bg-base-100 overflow-hidden"
     >
-      {/* Atmospheric Curved Glowing Orbs & Arcs */}
+      {/* Subtle Architectural Orbital Rings */}
       <div className="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Left Glowing Sphere & Outer Ring */}
-        <div className="absolute top-[280px] -left-24 sm:top-[300px] sm:-left-28 w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full bg-secondary/10 blur-[90px]" />
-        <div className="hidden sm:block absolute top-[270px] -left-[110px] w-[400px] h-[400px] rounded-full border border-secondary/10" />
-        <div
-          className="absolute top-[285px] -left-[65px] sm:top-[310px] sm:-left-[85px] w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] rounded-full border border-secondary/25 shadow-[0_-6px_28px_oklch(var(--s)/0.14)]"
-          style={{
-            background:
-              'radial-gradient(circle at 65% 12%, oklch(var(--s) / 0.2) 0%, oklch(var(--p) / 0.08) 32%, oklch(var(--b1) / 0.98) 68%)',
-          }}
-        />
+        <div className="hidden sm:block absolute top-[270px] -left-[110px] w-[400px] h-[400px] rounded-full border border-neutral/40" />
+        <div className="absolute top-[285px] -left-[65px] sm:top-[310px] sm:-left-[85px] w-[210px] h-[210px] sm:w-[320px] sm:h-[320px] rounded-full border border-secondary/20 bg-base-200/40" />
 
-        {/* Top-Right Ambient Bloom & Sweeping Arcs */}
-        <div className="absolute -top-16 -right-16 sm:-top-20 sm:-right-20 w-[200px] h-[200px] sm:w-[340px] sm:h-[340px] rounded-full bg-secondary/[0.08] blur-[95px]" />
-        <div
-          className="absolute -top-[120px] -right-[100px] sm:-top-[190px] sm:-right-[140px] w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full border border-secondary/20"
-          style={{
-            boxShadow: 'inset 0 0 50px oklch(var(--s) / 0.07), 0 0 28px oklch(var(--s) / 0.05)',
-          }}
-        />
-        <div className="hidden sm:block absolute -top-[230px] -right-[180px] w-[560px] h-[560px] rounded-full border border-secondary/[0.06]" />
-
-        {/* Smooth Bottom Fade so background orbs never end in a hard horizontal cut */}
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-base-100 via-base-100/70 to-transparent" />
+        <div className="absolute -top-[120px] -right-[100px] sm:-top-[190px] sm:-right-[140px] w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full border border-secondary/20" />
+        <div className="hidden sm:block absolute -top-[230px] -right-[180px] w-[560px] h-[560px] rounded-full border border-neutral/30" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 text-center">
-        {/* Greeting with Fading Hairlines */}
+        {/* Greeting with Crisp Hairlines */}
         <div className="flex items-center justify-center gap-3 sm:gap-5 mb-3 sm:mb-4">
-          <span className="h-px w-8 sm:w-20 bg-gradient-to-r from-transparent to-secondary/50" />
-          <p className="text-base sm:text-xl md:text-2xl font-mono tracking-wide text-base-content/90">
+          <span className="h-px w-8 sm:w-20 bg-neutral" />
+          <p className="text-base sm:text-xl md:text-2xl font-medium tracking-wide text-base-content/90">
             Hey there, I&apos;m
           </p>
-          <span className="h-px w-8 sm:w-20 bg-gradient-to-l from-transparent to-secondary/50" />
+          <span className="h-px w-8 sm:w-20 bg-neutral" />
         </div>
 
         {/* Massive Centered Headline */}
         <h1 className="w-full mx-auto mb-5 sm:mb-6">
-          <span className="block text-[11.2vw] sm:text-[10.5vw] lg:text-[9.5vw] xl:text-[9rem] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase drop-shadow-[0_4px_24px_rgba(255,255,255,0.08)]">
+          <span className="block text-[11.2vw] sm:text-[10.5vw] lg:text-[9.5vw] xl:text-[9rem] font-extrabold text-white tracking-tighter leading-none whitespace-nowrap uppercase hero-title-shadow">
             VARAD MULE
           </span>
-          <span
-            className="block mt-2 sm:mt-3 text-[4.5vw] sm:text-[4.2vw] lg:text-[3.9vw] xl:text-[3.75rem] font-extrabold text-secondary tracking-tight leading-none whitespace-nowrap uppercase"
-            style={{ textShadow: '0 0 22px oklch(var(--s) / 0.25)' }}
-          >
+          <span className="block mt-2 sm:mt-3 text-[4.5vw] sm:text-[4.2vw] lg:text-[3.9vw] xl:text-[3.75rem] font-extrabold text-secondary tracking-tight leading-none whitespace-nowrap uppercase">
             FULL STACK DEVELOPER
           </span>
         </h1>
 
         {/* Minimal Subtitle */}
-        <p className="text-sm sm:text-lg text-base-content/75 max-w-3xl mx-auto leading-relaxed mb-7 sm:mb-9">
-          Specializing in Java, Spring Boot, React, and MERN ecosystems. Bridging complex enterprise logic with responsive modern interfaces.
+        <p className="text-sm sm:text-lg text-base-content/75 max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-9">
+          Full-stack engineer building with Java, Spring Boot, React, and the MERN stack.
         </p>
 
         {/* Centered CTA Buttons */}
@@ -128,19 +109,19 @@ export default function Hero({ onOpenResume, onScrollTo }) {
         </div>
 
         {/* Minimal Tech Stack Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1.5 text-[11px] sm:text-xs font-mono text-base-content/55 uppercase tracking-wider mb-10 sm:mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-base-content/65 mb-10 sm:mb-12">
           <span>React.js</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>Spring Boot</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>Java</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>Node.js</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>MySQL</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>Docker</span>
-          <span>•</span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-base-content/20" />
           <span>MongoDB</span>
         </div>
 
@@ -148,13 +129,17 @@ export default function Hero({ onOpenResume, onScrollTo }) {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
           className="relative w-full max-w-[1220px] mx-auto px-0 sm:px-8"
         >
           <div className="relative flex items-center justify-center">
             {/* Peeking Left Card (Rotated slightly) */}
-            <div
+            <button
+              type="button"
               onClick={prevSlide}
-              className="hidden lg:block absolute left-2 xl:left-6 w-64 h-40 rounded-2xl border border-neutral bg-base-200/70 backdrop-blur-sm shadow-lg overflow-hidden transform -rotate-6 scale-90 cursor-pointer opacity-70 hover:opacity-100 transition-all duration-300 z-10"
+              aria-label={`Previous project preview: ${prevProject.title}`}
+              className="hidden lg:block absolute left-2 xl:left-6 w-64 h-40 rounded-2xl border border-neutral bg-base-200/90 shadow-lg overflow-hidden transform -rotate-6 scale-90 cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-300 z-10 text-left"
             >
               <img
                 src={prevProject.image}
@@ -162,25 +147,25 @@ export default function Hero({ onOpenResume, onScrollTo }) {
                 className="w-full h-full object-cover grayscale contrast-105"
               />
               <div className="absolute inset-0 bg-base-100/30" />
-              <div className="absolute bottom-2 left-3 bg-base-200/90 px-2 py-0.5 rounded text-[10px] font-mono text-base-content">
+              <div className="absolute bottom-2 left-3 bg-base-200/95 px-2 py-0.5 rounded text-xs font-medium text-base-content">
                 {prevProject.title}
               </div>
-            </div>
+            </button>
 
             {/* Center Main Realistic Laptop Mockup Frame */}
-            <div className="relative w-full max-w-3xl z-20 transition-all duration-500">
+            <div className="relative w-full max-w-3xl z-20">
               {/* Laptop Screen Top Bezel with Camera */}
-              <div className="rounded-t-2xl bg-base-300 p-2 sm:p-2.5 shadow-2xl border border-neutral">
-                <div className="flex items-center justify-between px-3 pb-1.5 text-[10px] font-mono text-base-content/60">
-                  <div className="flex items-center gap-1.5">
+              <div className="rounded-t-2xl bg-base-300 p-2 sm:p-2.5 shadow-2xl">
+                <div className="flex items-center justify-between gap-2 px-3 pb-1.5 text-[11px] font-medium text-base-content/60">
+                  <div className="flex items-center gap-1.5 flex-shrink-0" aria-hidden="true">
                     <span className="w-2.5 h-2.5 rounded-full bg-error/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-warning/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-success/80" />
                   </div>
-                  <span className="text-base-content/80 text-[10px] sm:text-xs text-center px-2 truncate max-w-[190px] sm:max-w-none">
-                    {activeProject.title} — {activeProject.subtitle}
+                  <span className="min-w-0 flex-1 text-base-content/85 text-[11px] sm:text-xs text-center px-2 truncate">
+                    {activeProject.title}: {activeProject.subtitle}
                   </span>
-                  <div className="w-2 h-2 rounded-full bg-neutral flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full bg-neutral flex-shrink-0" aria-hidden="true" />
                 </div>
 
                 {/* Display Screen */}
@@ -190,6 +175,7 @@ export default function Hero({ onOpenResume, onScrollTo }) {
                       key={activeProject.id}
                       src={activeProject.image}
                       alt={activeProject.title}
+                      fetchPriority="high"
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 1.02 }}
@@ -212,15 +198,17 @@ export default function Hero({ onOpenResume, onScrollTo }) {
               </div>
 
               {/* Laptop Bottom Base Bezel */}
-              <div className="h-3 sm:h-4 w-full bg-neutral rounded-b-xl border-t border-neutral shadow-xl flex items-center justify-center">
+              <div className="h-3 sm:h-4 w-full bg-neutral rounded-b-xl border-t border-neutral flex items-center justify-center">
                 <div className="w-16 h-1 bg-base-content/30 rounded-full" />
               </div>
             </div>
 
             {/* Peeking Right Card (Rotated slightly) */}
-            <div
+            <button
+              type="button"
               onClick={nextSlide}
-              className="hidden lg:block absolute right-2 xl:right-6 w-64 h-40 rounded-2xl border border-neutral bg-base-200/70 backdrop-blur-sm shadow-lg overflow-hidden transform rotate-6 scale-90 cursor-pointer opacity-70 hover:opacity-100 transition-all duration-300 z-10"
+              aria-label={`Next project preview: ${nextProject.title}`}
+              className="hidden lg:block absolute right-2 xl:right-6 w-64 h-40 rounded-2xl border border-neutral bg-base-200/90 shadow-lg overflow-hidden transform rotate-6 scale-90 cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-300 z-10 text-left"
             >
               <img
                 src={nextProject.image}
@@ -228,15 +216,16 @@ export default function Hero({ onOpenResume, onScrollTo }) {
                 className="w-full h-full object-cover grayscale contrast-105"
               />
               <div className="absolute inset-0 bg-base-100/30" />
-              <div className="absolute bottom-2 left-3 bg-base-200/90 px-2 py-0.5 rounded text-[10px] font-mono text-base-content">
+              <div className="absolute bottom-2 left-3 bg-base-200/95 px-2 py-0.5 rounded text-xs font-medium text-base-content">
                 {nextProject.title}
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Carousel Controls & Pagination Dots */}
-          <div className="flex items-center justify-center gap-4 mt-6">
+          <div className="flex items-center justify-center gap-3.5 mt-6">
             <button
+              type="button"
               onClick={prevSlide}
               aria-label="Previous Slide"
               className="p-2 rounded-full border border-neutral bg-base-200 text-base-content hover:border-secondary transition-colors shadow-sm"
@@ -247,10 +236,11 @@ export default function Hero({ onOpenResume, onScrollTo }) {
             <div className="flex items-center gap-2">
               {projectsData.map((p, idx) => (
                 <button
+                  type="button"
                   key={p.id}
                   onClick={() => setCurrentSlide(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
+                  aria-label={`Go to slide ${idx + 1}: ${p.title}`}
+                  className={`h-2 rounded-full transition-colors duration-300 ${
                     idx === currentSlide ? 'w-6 bg-secondary' : 'w-2 bg-neutral hover:bg-base-content/50'
                   }`}
                 />
@@ -258,11 +248,22 @@ export default function Hero({ onOpenResume, onScrollTo }) {
             </div>
 
             <button
+              type="button"
               onClick={nextSlide}
               aria-label="Next Slide"
               className="p-2 rounded-full border border-neutral bg-base-200 text-base-content hover:border-secondary transition-colors shadow-sm"
             >
               <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPaused((paused) => !paused)}
+              aria-label={isPaused ? 'Resume showcase rotation' : 'Pause showcase rotation'}
+              title={isPaused ? 'Resume showcase' : 'Pause showcase'}
+              className="p-2 rounded-full border border-neutral bg-base-200 text-base-content/80 hover:text-base-content hover:border-secondary transition-colors shadow-sm"
+            >
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>

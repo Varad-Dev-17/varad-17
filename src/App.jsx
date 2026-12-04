@@ -24,7 +24,7 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('theme');
-    return saved === 'sunset' || saved === 'dracula' ? saved : 'dracula';
+    return saved === 'sunset' || saved === 'graphite' ? saved : 'graphite';
   });
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function App() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dracula' ? 'sunset' : 'dracula'));
+    setTheme((prev) => (prev === 'graphite' ? 'sunset' : 'graphite'));
   };
 
   useEffect(() => {

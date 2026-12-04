@@ -30,12 +30,12 @@ export default function Footer({ onScrollTo }) {
               <div className="w-6 h-6 rounded-full bg-secondary text-secondary-content flex items-center justify-center font-bold text-xs">
                 VM
               </div>
-              <h3 className="font-bold text-sm tracking-tight text-white uppercase">
+              <h3 className="font-bold text-sm tracking-tight text-white">
                 {personalInfo.fullName}
               </h3>
             </div>
-            <p className="text-xs text-base-content/60">
-              Full Stack Developer • Java & MERN Ecosystem • Pune, India
+            <p className="text-xs text-base-content/60 leading-relaxed">
+              Full Stack Developer, Java &amp; MERN Ecosystem, Pune, India
             </p>
           </div>
 
@@ -61,17 +61,15 @@ export default function Footer({ onScrollTo }) {
 
         {/* Middle Row: Socials & Contact */}
         <div className="py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-base-content/60 border-b border-neutral/50">
-          <p>© {new Date().getFullYear()} {personalInfo.fullName}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {personalInfo.fullName}</p>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <a href={`mailto:${personalInfo.social.email}`} className="hover:text-primary transition-colors">
               {personalInfo.social.email}
             </a>
-            <span>•</span>
             <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               GitHub
             </a>
-            <span>•</span>
             <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
               LinkedIn
             </a>

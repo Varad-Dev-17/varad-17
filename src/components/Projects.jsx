@@ -44,13 +44,13 @@ export default function Projects() {
 
         {/* 6-Project Notched Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {projectsData.map((project) => {
+          {projectsData.map((project, idx) => {
             const tags = project.tags || project.technologies.slice(0, 2);
             const projectLink = project.liveUrl || project.github;
             const isLive = Boolean(project.liveUrl);
 
             return (
-              <div key={project.id} className="group">
+              <figure key={project.id} className="group">
                 {/* Image Card with Cutout Notches */}
                 <div className="relative aspect-[4/3] w-full">
                   <a
@@ -58,13 +58,14 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.title}`}
-                    className="block w-full h-full overflow-hidden rounded-2xl sm:rounded-3xl rounded-br-none bg-base-200"
+                    className="block w-full h-full overflow-hidden rounded-2xl sm:rounded-3xl rounded-br-none bg-base-200 ring-1 ring-transparent group-hover:ring-secondary/45 transition-colors duration-300"
                   >
                     <img
                       src={project.image}
                       alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={idx === 0 ? 'high' : undefined}
+                      className="w-full h-full object-cover object-top"
                     />
                   </a>
 
@@ -98,11 +99,11 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Project Title Only */}
-                <h3 className="mt-2.5 sm:mt-3.5 text-base sm:text-xl font-semibold tracking-tight text-white">
+                {/* Project Title */}
+                <figcaption className="mt-3 sm:mt-3.5 text-base sm:text-xl font-display font-semibold tracking-tight text-white">
                   {project.title}
-                </h3>
-              </div>
+                </figcaption>
+              </figure>
             );
           })}
         </div>

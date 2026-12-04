@@ -83,13 +83,13 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 py-3 sm:py-4 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-40 py-3 sm:py-4 transition-colors duration-300">
         <div className="w-full max-w-[1800px] mx-auto px-3 sm:px-8 lg:px-12">
           <div
-            className={`flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border transition-all duration-300 ${
+            className={`flex items-center justify-between px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border transition-colors duration-300 ${
               scrolled
-                ? 'bg-base-200/85 backdrop-blur-md border-neutral shadow-[0_4px_20px_rgba(0,0,0,0.35)]'
-                : 'bg-base-200/65 backdrop-blur-sm border-neutral/70'
+                ? 'bg-base-200/95 backdrop-blur-md border-neutral'
+                : 'bg-base-200/75 backdrop-blur-sm border-neutral/70'
             }`}
           >
             {/* Left: Brand Monogram / Name */}
@@ -137,7 +137,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral text-xs font-medium text-base-content hover:border-secondary hover:bg-base-300 transition-all"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral text-xs font-medium text-base-content hover:border-secondary hover:bg-base-300 transition-colors"
               >
                 <FileText className="w-3 h-3 text-secondary" />
                 <span>Resume</span>
@@ -166,11 +166,11 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
-                title={theme === 'dracula' ? 'Switch to Sunset theme' : 'Switch to Dracula theme'}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-all flex-shrink-0"
+                aria-label={theme === 'graphite' ? 'Switch to Sunset theme' : 'Switch to Graphite theme'}
+                title={theme === 'graphite' ? 'Switch to Sunset theme' : 'Switch to Graphite theme'}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-base-content/25 bg-base-100 hover:border-secondary hover:bg-neutral transition-colors flex-shrink-0"
               >
-                {theme === 'dracula' ? (
+                {theme === 'graphite' ? (
                   <Sun className="w-4 h-4 text-warning" />
                 ) : (
                   <Moon className="w-4 h-4 text-accent" />
@@ -192,7 +192,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-50 bg-base-300/85 md:hidden"
               aria-hidden="true"
             />
 
@@ -243,7 +243,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="text-[11px] font-mono text-secondary">
+                          <span className="text-xs font-medium tabular-nums text-secondary">
                             0{idx + 1}
                           </span>
                           <span className="text-sm font-medium">{link.name}</span>
@@ -297,7 +297,7 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme, onScrollTo 
                       <Mail className="w-4 h-4" />
                     </a>
                   </div>
-                  <span className="text-[11px] font-mono text-base-content/60">
+                  <span className="text-xs text-base-content/65">
                     {personalInfo.location}
                   </span>
                 </div>
