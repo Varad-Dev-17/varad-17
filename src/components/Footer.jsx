@@ -22,7 +22,7 @@ export default function Footer({ onScrollTo }) {
   return (
     <footer className="relative w-full bg-base-100 pt-12 sm:pt-16 pb-6 sm:pb-8 overflow-hidden transition-colors duration-300">
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-10 lg:px-16 xl:px-20 relative z-10">
-        
+
         {/* Top Row: Brand & Scroll to Top */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 pb-8 sm:pb-12 border-b border-neutral/50">
           <div className="space-y-1">
